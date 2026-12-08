@@ -43,14 +43,14 @@ dnf install nodejs -y &>>LOG_FILE
 VALIDATE $? " Installing NodeJS"
 
 id roboshop &>>LOG_FILE
-if [ $? -ne 0]; then 
+if [ $? -ne 0 ]; then 
   useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>LOG_FILE
   VALIDATE $? "Creating System User" 
 else 
   echo -e "System user already exists... $Y Skipping $N"
 fi 
 
-mkdir /app
+mkdir -p /app
 VALIDATE $? "Creating System User"
 
 curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip &>>LOG_FILE
