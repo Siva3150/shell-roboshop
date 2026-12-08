@@ -70,7 +70,7 @@ echo -e "Catalogue application setup ... $G SUCCESS $N"
 
 
 cp $SCRIPT_DIR/mongo.repo /etc/yum.repos.d/mongo.repo
-dnf install mongodb-mongoshhh -y &>>LOG_FILE
+dnf install mongodb-mongosh -y &>>LOG_FILE
 
 
 product_count=$(mongosh --host "$MONGODB_HOST" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> "$LOG_FILE")
