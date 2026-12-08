@@ -1,0 +1,86 @@
+#!/bin/bash  
+
+USERID=$(id -u)
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+N="\e[0m"
+
+LOGS_FOLDER="/var/log/shell-roboshop"
+SCRIPT_NAME=$( echo $0 | cut -d "." -f1 )
+SCRIPT_DIR=$PWD 
+MONGODB_HOST=mongodb.sivadevops.fun
+LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME.log" #/var/log/shellscript/18-logs.log 
+
+mkdir -p $LOGS_FOLDER
+echo "Script started excuted at: $(date)" |  tee -a $LOG_FILE
+
+if [ $USERID -ne 0 ]; then 
+  echo "ERROR: please run this script with root access" 
+  exit 1 # failure is other than 0
+fi 
+
+VALIDATE(){ # functions receive inputs through args just like shell script args
+
+if [ $1 -ne 0 ]; then 
+  echo -e "installing $2 is $R failure $N" | tee -a $LOG_FILE
+  exit 1 # failure is other than 0
+else 
+  echo -e "installing $2 is $G success $N" | tee -a $LOG_FILE
+fi 
+
+}
+
+##### Node JS #######
+
+dnf module disable nodejs -y &>>LOG_FILE
+VALIDATE $? "Disabling NodeJS"
+
+dnf module enable nodejs:24 -y &>>LOG_FILE
+VALIDATE $? "Enabling NodeJS 24"
+
+dnf install nodejs -y &>>LOG_FILE
+VALIDATE $? " Installing NodeJS"
+
+useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop
+VALIDATE $? "Creating System User" 
+
+mkdir /app
+VALIDATE $? "Creating System User"
+
+curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
+VALIDATE $? "Downloading Catalogue Code"
+
+cd /app
+VALIDATE $? "Changing to app directory"
+
+rm -rf /app/*
+VALIDATE $? "Removing existing code"
+
+unzip /tmp/catalogue.zip
+VALIDATE $? "Unzip catalogue code"
+
+npm install
+VALIDATE $? "Installing Dependencies"
+
+cp catalogue.service /etc/systemd/system/catalogue.service
+VALIDATE $? "Copying Catalogue service"
+
+systemctl daemon-reload
+VALIDATE $? "System Daemon-reload"
+
+systemctl enable catalogue
+systemctl start catalogue
+VALIDATE $? "Enable and start catalogue"
+
+cp mongo.repo /etc/yum.repos.d/mongo.repo
+VALIDATE $? "Copying Mongo repo"
+
+dnf install mongodb-mongosh -y
+VALIDATE $? "Installing MongoDB client" 
+
+mongosh --host $MONGODB_HOST </app/db/master-data.js
+VALIDATE $? "Loading data to MongoDB Database"
+
+systemctl restart catalogue 
+VALIDATE $? "Restarting Catalogue"
