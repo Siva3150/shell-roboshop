@@ -9,11 +9,16 @@ N="\e[0m"
 LOGS_FOLDER="/var/log/shell-roboshop"
 SCRIPT_NAME=$( echo $0 | cut -d "." -f1 )
 SCRIPT_DIR=$PWD 
-MONGODB_HOST=mongodb.sivadevops.fun
+domain_name="sivadevops.fun"
+MONGODB_HOST="mongodb.sivadevops.fun"
 LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME.log" #/var/log/shellscript/18-logs.log 
 
 mkdir -p $LOGS_FOLDER
 echo "Script started excuted at: $(date)" |  tee -a $LOG_FILE
+
+timestamp(){
+    date "+%F %T" 
+}
 
 if [ $USERID -ne 0 ]; then 
   echo "ERROR: please run this script with root access" 
@@ -30,6 +35,8 @@ else
 fi 
 
 }
+
+#echo "$(timestamp) [INFO] ==== Script started Execution =====" | tee -a $logs_file
 
 ##### Node JS #######
 
@@ -84,13 +91,17 @@ VALIDATE $? "Copying mongo repo"
 dnf install mongodb-mongosh -y &>>LOG_FILE
 VALIDATE $? "Installing MongoDB client" 
 
-INDEX=$(mongosh mongodb.sivadevops.fun --quiet --eval "db.getMongo().getDBNames().indexOf('catalogue')")
-if [ $INDEX -le 0 ]; then 
+product_count=$(mongosh --host "MONGODB_HOST" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $logs_file)
+validate $? "Connecting to MongoDB"
+
+if [ $product_count -eq 0 ]; then 
    mongosh --host $MONGODB_HOST </app/db/master-data.js &>>LOG_FILE
    VALIDATE $? "Loading Catalogue products"
 else 
-   echo -e "Catalogue products are already loaded ... $Y Skipping $N"
+   echo -e "$(timestamp) [INFO] Catalogue products are already loaded ... $Y Skipping $N"
 fi 
 
 systemctl restart catalogue 
 VALIDATE $? "Restarting Catalogue"
+
+echo "Script ended excuted at: $(date)" |  tee -a $LOG_FILE
