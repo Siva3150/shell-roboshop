@@ -78,8 +78,8 @@ systemctl enable catalogue &>>LOG_FILE
 systemctl start catalogue &>>LOG_FILE
 VALIDATE $? "Enable and start catalogue"
 
-cp mongo.repo /etc/yum.repos.d/mongo.repo
-VALIDATE $? "Copying Mongo repo"
+cp $SCRIPT_DIR/mongo.repo /etc/yum.repos.d/mongo.repo
+VALIDATE $? "Copying mongo repo"
 
 dnf install mongodb-mongosh -y &>>LOG_FILE
 VALIDATE $? "Installing MongoDB client" 
