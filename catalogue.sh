@@ -68,8 +68,8 @@ VALIDATE $? "Unzip catalogue code"
 npm install &>>LOG_FILE
 VALIDATE $? "Installing Dependencies"
 
-cp catalogue.service /etc/systemd/system/catalogue.service &>>LOG_FILE
-VALIDATE $? "Copying Catalogue service"
+cp $SCRIPT_DIR/catalogue.service /etc/systemd/system/catalogue.service &>>LOG_FILE
+VALIDATE $? "Copying systemctl service"
 
 systemctl daemon-reload &>>LOG_FILE
 VALIDATE $? "System Daemon-reload"
