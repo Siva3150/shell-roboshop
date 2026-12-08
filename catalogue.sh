@@ -87,7 +87,7 @@ VALIDATE $? "Installing MongoDB client"
 INDEX=$(mongosh mongodb.sivadevops.fun --quiet --eval "db.getMongo().getDBNames().indexOf('catalogue')")
 if [ $INDEX -le 0 ]; then 
    mongosh --host $MONGODB_HOST </app/db/master-data.js &>>LOG_FILE
-   VALIDATE $? "Loading data to MongoDB Database"
+   VALIDATE $? "Loading Catalogue products"
 else 
    echo -e "Catalogue products are already loaded ... $Y Skipping $N"
 fi 
