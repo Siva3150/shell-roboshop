@@ -91,8 +91,8 @@ VALIDATE $? "Copying mongo repo"
 dnf install mongodb-mongosh -y &>>LOG_FILE
 VALIDATE $? "Installing MongoDB client" 
 
-product_count=$(mongosh --host "MONGODB_HOST" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $logs_file)
-validate $? "Connecting to MongoDB"
+product_count=$(mongosh --host "MONGODB_HOST" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $LOG_FILE)
+VALIDATE $? "Connecting to MongoDB"
 
 if [ $product_count -eq 0 ]; then 
    mongosh --host $MONGODB_HOST </app/db/master-data.js &>>LOG_FILE
@@ -104,4 +104,4 @@ fi
 systemctl restart catalogue 
 VALIDATE $? "Restarting Catalogue"
 
-echo "Script ended excuted at: $(date)" |  tee -a $LOG_FILE
+echo "Script ended executed at: $(date)" |  tee -a $LOG_FILE
