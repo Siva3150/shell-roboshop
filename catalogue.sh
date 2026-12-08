@@ -91,7 +91,7 @@ VALIDATE $? "Copying mongo repo"
 dnf install mongodb-mongosh -y &>>LOG_FILE
 VALIDATE $? "Installing MongoDB client" 
 
-product_count=$(mongosh --host "$MONGODB_HOST" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $LOG_FILE)
+product_count=$(mongosh --host "$MONGODB_HOST" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> "$LOG_FILE")
 VALIDATE $? "Connecting to MongoDB"
 
 if [ $product_count -eq 0 ]; then 
