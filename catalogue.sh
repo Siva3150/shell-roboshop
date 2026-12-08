@@ -23,10 +23,10 @@ fi
 VALIDATE(){ # functions receive inputs through args just like shell script args
 
 if [ $1 -ne 0 ]; then 
-  echo -e "installing $2 is $R failure $N" | tee -a $LOG_FILE
+  echo -e " $2 is $R failure $N" | tee -a $LOG_FILE
   exit 1 # failure is other than 0
 else 
-  echo -e "installing $2 is $G success $N" | tee -a $LOG_FILE
+  echo -e " $2 is $G success $N" | tee -a $LOG_FILE
 fi 
 
 }
@@ -40,7 +40,7 @@ dnf module enable nodejs:24 -y &>>LOG_FILE
 VALIDATE $? "Enabling NodeJS 24"
 
 dnf install nodejs -y &>>LOG_FILE
-VALIDATE $? " Installing NodeJS"
+VALIDATE $? "Installing NodeJS"
 
 id roboshop &>>LOG_FILE
 if [ $? -ne 0 ]; then 
