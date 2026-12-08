@@ -42,44 +42,44 @@ VALIDATE $? "Enabling NodeJS 24"
 dnf install nodejs -y &>>LOG_FILE
 VALIDATE $? " Installing NodeJS"
 
-useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop
+useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>>LOG_FILE
 VALIDATE $? "Creating System User" 
 
 mkdir /app
 VALIDATE $? "Creating System User"
 
-curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip
+curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip &>>LOG_FILE
 VALIDATE $? "Downloading Catalogue Code"
 
 cd /app
 VALIDATE $? "Changing to app directory"
 
-rm -rf /app/*
+rm -rf /app/* &>>LOG_FILE
 VALIDATE $? "Removing existing code"
 
-unzip /tmp/catalogue.zip
+unzip /tmp/catalogue.zip &>>LOG_FILE
 VALIDATE $? "Unzip catalogue code"
 
-npm install
+npm install &>>LOG_FILE
 VALIDATE $? "Installing Dependencies"
 
-cp catalogue.service /etc/systemd/system/catalogue.service
+cp catalogue.service /etc/systemd/system/catalogue.service &>>LOG_FILE
 VALIDATE $? "Copying Catalogue service"
 
-systemctl daemon-reload
+systemctl daemon-reload &>>LOG_FILE
 VALIDATE $? "System Daemon-reload"
 
-systemctl enable catalogue
-systemctl start catalogue
+systemctl enable catalogue &>>LOG_FILE
+systemctl start catalogue &>>LOG_FILE
 VALIDATE $? "Enable and start catalogue"
 
 cp mongo.repo /etc/yum.repos.d/mongo.repo
 VALIDATE $? "Copying Mongo repo"
 
-dnf install mongodb-mongosh -y
+dnf install mongodb-mongosh -y &>>LOG_FILE
 VALIDATE $? "Installing MongoDB client" 
 
-mongosh --host $MONGODB_HOST </app/db/master-data.js
+mongosh --host $MONGODB_HOST </app/db/master-data.js &>>LOG_FILE
 VALIDATE $? "Loading data to MongoDB Database"
 
 systemctl restart catalogue 
