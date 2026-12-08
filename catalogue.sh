@@ -51,7 +51,7 @@ else
 fi 
 
 mkdir -p /app
-VALIDATE $? "Creating System User"
+VALIDATE $? "Creating app directory"
 
 curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip &>>LOG_FILE
 VALIDATE $? "Downloading Catalogue Code"
