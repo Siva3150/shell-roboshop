@@ -65,10 +65,10 @@ VALIDATE $? "Removing existing code"
 unzip /tmp/payment.zip &>>LOG_FILE
 VALIDATE $? "Unzip payment code"
 
-python3.14 -m venv /app/.venv &>> $logs_file
+python3.14 -m venv /app/.venv &>>LOG_FILE
 validate $? "Creating virtual environment"
 
-/app/.venv/bin/pip install -r requirements.txt &>> $logs_file
+/app/.venv/bin/pip install -r requirements.txt &>>LOG_FILE
 validate $? "Installing dependencies"
 
 cp $SCRIPT_DIR/payment.service /etc/systemd/system/payment.service &>>LOG_FILE
