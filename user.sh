@@ -39,7 +39,7 @@ fi
 
 #echo "$(timestamp) [INFO] ==== Script started Execution =====" | tee -a $logs_file
 
-##### Node JS #######
+##### Java #######
 
 dnf module disable nodejs -y &>>LOG_FILE
 VALIDATE $? "Disabling NodeJS"

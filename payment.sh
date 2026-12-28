@@ -39,6 +39,8 @@ fi
 
 #echo "$(timestamp) [INFO] ==== Script started Execution =====" | tee -a $logs_file
 
+### Python ###
+
 dnf install python3.14 python3.14-pip -y &>>LOG_FILE
 VALIDATE $? "Installing Python 3.14"
 
