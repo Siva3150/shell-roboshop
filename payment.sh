@@ -39,8 +39,8 @@ fi
 
 #echo "$(timestamp) [INFO] ==== Script started Execution =====" | tee -a $logs_file
 
-dnf install python3.14 python3.14-pip -y &>> $logs_file
-validate $? "Installing Python 3.14"
+dnf install python3.14 python3.14-pip -y &>>LOG_FILE
+VALIDATE $? "Installing Python 3.14"
 
 id roboshop &>>LOG_FILE
 if [ $? -ne 0 ]; then 
@@ -66,10 +66,10 @@ unzip /tmp/payment.zip &>>LOG_FILE
 VALIDATE $? "Unzip payment code"
 
 python3.14 -m venv /app/.venv &>>LOG_FILE
-validate $? "Creating virtual environment"
+VALIDATE $? "Creating virtual environment"
 
 /app/.venv/bin/pip install -r requirements.txt &>>LOG_FILE
-validate $? "Installing dependencies"
+VALIDATE $? "Installing dependencies"
 
 cp $SCRIPT_DIR/payment.service /etc/systemd/system/payment.service &>>LOG_FILE
 VALIDATE $? "Copying systemctl payment service"
