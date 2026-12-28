@@ -87,13 +87,6 @@ VALIDATE $? "Moving shipping.jar file"
 cp $SCRIPT_DIR/shipping.service /etc/systemd/system/shipping.service &>>LOG_FILE
 VALIDATE $? "Copying systemctl shipping service"
 
-systemctl daemon-reload &>>LOG_FILE
-VALIDATE $? "System Daemon-reload"
-
-systemctl enable shipping &>>LOG_FILE
-systemctl start shipping &>>LOG_FILE
-VALIDATE $? "Enable and start user"
-
 dnf install mysql -y &>> $logs_file
 VALIDATE $? "Installing MySQL client"
 
@@ -107,6 +100,14 @@ fi
 
 mysql -h "mysql.sivadevops.fun" -uroot -pRoboShop@1 < /app/db/app-user.sql
 VALIDATE $? "Creating APP user"
+
+systemctl daemon-reload &>>LOG_FILE
+VALIDATE $? "System Daemon-reload"
+
+systemctl enable shipping &>>LOG_FILE
+systemctl start shipping &>>LOG_FILE
+VALIDATE $? "Enable and start user"
+
 
 systemctl restart shipping
 VALIDATE $? "Restarting/Starting shipping
