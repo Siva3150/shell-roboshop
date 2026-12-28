@@ -84,7 +84,7 @@ VALIDATE $? "Installing Dependencies"
 mvn clean package &>>LOG_FILE
 VALIDATE $? "Installing Dependencies"
 
-mv target/shipping.jar shipping.jar &>>LOG_FILE
+mv target/shipping-1.0.jar shipping.jar  &>>LOG_FILE
 VALIDATE $? "Moving shipping.jar file"
 
 cp $SCRIPT_DIR/shipping.service /etc/systemd/system/shipping.service &>>LOG_FILE
