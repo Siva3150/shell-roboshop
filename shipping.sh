@@ -78,9 +78,6 @@ VALIDATE $? "Removing existing code"
 unzip /tmp/shipping.zip &>>$LOG_FILE
 VALIDATE $? "unzip shipping"
 
-npm install &>>LOG_FILE
-VALIDATE $? "Installing Dependencies"
-
 mvn clean package &>>LOG_FILE
 VALIDATE $? "Installing Dependencies"
 
