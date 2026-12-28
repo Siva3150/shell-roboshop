@@ -75,8 +75,8 @@ VALIDATE $? "Changing to app directory"
 rm -rf /app/* &>>LOG_FILE
 VALIDATE $? "Removing existing code"
 
-unzip /tmp/shipping.zip &>>LOG_FILE
-VALIDATE $? "Unzip shipping code"
+unzip /tmp/shipping.zip &>>$LOG_FILE
+VALIDATE $? "unzip shipping"
 
 npm install &>>LOG_FILE
 VALIDATE $? "Installing Dependencies"
