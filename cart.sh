@@ -12,6 +12,7 @@ SCRIPT_DIR=$PWD
 domain_name="sivadevops.fun"
 CART_HOST="cart.sivadevops.fun"
 LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME.log" #/var/log/shellscript/18-logs.log 
+START_TIME=$(date +%s)
 
 mkdir -p $LOGS_FOLDER
 echo "Script started excuted at: $(date)" |  tee -a $LOG_FILE
