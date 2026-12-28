@@ -46,12 +46,12 @@ dnf module enable maven:3.9 -y &>> $logs_file
 dnf install maven java-25-openjdk-devel -y &>> $logs_file
 validate $? "Installing Java and Maven"
 
-alternatives --set java "/usr/lib/jvm/java-25-openjdk/bin/java"
+alternatives --set java "/usr/lib/jvm/java-25-openjdk/bin/java" &>> $logs_file 
 validate $? "Setting Java 25 as default Java version"
 
 echo "export JAVA_HOME=$(dirname $(dirname $(readlink -f /usr/bin/java)))" > /etc/profile.d/java.sh
-source /etc/profile.d/java.sh
-echo $JAVA_HOME
+source /etc/profile.d/java.sh &>> $logs_file
+echo $JAVA_HOME &>> $logs_file
 validate $? "Setting JAVA_HOME for maven"
 
 id roboshop &>> $logs_file
@@ -62,10 +62,10 @@ else
     echo -e "$(timestamp) [INFO] System user roboshop already exist...${Y}SKIPPING${N}"
 fi
 
-rm -rf /app
+rm -rf /app &>> $logs_file
 validate $? "Removing old code"
 
-mkdir -p /app
+mkdir -p /app &>> $logs_file
 validate $? "Creating app directory"
 
 curl -L -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip &>> $logs_file
@@ -78,29 +78,32 @@ validate $? "Unzipping shipping"
 mvn clean package &>> $logs_file
 validate $? "Installing dependencies"
 
-mv target/shipping.jar shipping.jar
+mv target/shipping.jar shipping.jar &>> $logs_file
 validate $? "Moving shipping.jar file"
 
-sed -i "s/DOMAIN_NAME/$domain_name/g" "$SCRIPT_DIR/shipping.service"
-cp "$SCRIPT_DIR/shipping.service" /etc/systemd/system/shipping.service
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$SCRIPT_DIR/shipping.service" &>> $logs_file
+cp "$SCRIPT_DIR/shipping.service" /etc/systemd/system/shipping.service &>> $logs_file
+validate $? "copying shipping service"
 
 dnf install mysql -y &>> $logs_file
 validate $? "Installing MySQL client"
 
-count=$(mysql -h "mysql.$domain_name" -u root -pRoboShop@1 -N -B -e "SELECT COUNT(*) FROM cities.cities;" 2>> $logs_file )
+count=$(mysql -h "mysql.$domain_name" -u root -pRoboShop@1 -N -B -e "SELECT COUNT(*) FROM cities.cities;" 2>> $logs_file ) &>> $logs_file
 if [ -z "$count" ] || [ "$count" -eq 0 ]; then
-    mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/master-data.sql
+    mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/master-data.sql &>> $logs_file
     validate $? "Loading shipping data"
 else
     echo -e "$(timestamp) [INFO] Master data already loaded...${Y}SKIPPING${N}"
 fi
 
-mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/app-user.sql
+mysql -h "mysql.$domain_name" -uroot -pRoboShop@1 < /app/db/app-user.sql &>> $logs_file
 validate $? "Creating APP user"
 
-systemctl daemon-reload &>> $logs_file
+systemctl daemon-reload &>> $logs_file 
+validate $? "Daemon reload"
+
 systemctl enable shipping &>> $logs_file
-systemctl restart shipping
+systemctl restart shipping &>> $logs_file
 validate $? "Restarting/Starting shipping"
 
 
