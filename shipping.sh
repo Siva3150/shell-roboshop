@@ -118,6 +118,7 @@ fi
 # echo "Script ended executed at: $(date)" |  tee -a $LOG_FILE
 
 dnf install maven -y &>>$LOG_FILE
+VALIDATE $? "Installing Maven"
 
 id roboshop &>>$LOG_FILE
 if [ $? -ne 0 ]; then
@@ -130,8 +131,8 @@ fi
 mkdir -p /app
 VALIDATE $? "Creating app directory"
 
-#curl -o /tmp/shipping.zip https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip &>>$LOG_FILE
-curl -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip &>>$LOG_FILE
+curl -o /tmp/shipping.zip https://roboshop-artifacts.s3.amazonaws.com/shipping-v3.zip &>>$LOG_FILE
+#curl -o /tmp/shipping.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/shipping-v4.zip &>>$LOG_FILE
 VALIDATE $? "Downloading shipping application"
 
 cd /app 
