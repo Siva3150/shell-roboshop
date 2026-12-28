@@ -69,7 +69,7 @@ VALIDATE $? "Changing to app directory"
 rm -rf /app/* &>>LOG_FILE
 VALIDATE $? "Removing existing code"
 
-unzip /tmp/catalogue.zip &>>LOG_FILE
+unzip /tmp/user.zip &>>LOG_FILE
 VALIDATE $? "Unzip user code"
 
 npm install &>>LOG_FILE
