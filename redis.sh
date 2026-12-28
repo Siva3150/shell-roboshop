@@ -12,7 +12,7 @@ LOG_FILE="$LOGS_FOLDER/#SCRIPT_NAME.log" # /var/log/shell-roboshop/redis.log
 START_TIME=$(date +%s)
 
 mkdir -p $LOGS_FOLDER
-echo "Script started executed at: $(date) | tee -a $LOG_FILE
+echo "Script started executed at: $(date)" | tee -a $LOG_FILE
 
 if [ $USERID -ne 0 ]; then 
   echo -e $R "ERROR: please run this script with root access $N" 
