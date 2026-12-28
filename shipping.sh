@@ -48,12 +48,12 @@ dnf install maven java-25-openjdk-devel -y &>>$LOG_FILE
 VALIDATE $? "Installing java and Maven"
 
 alternatives --set java "/usr/lib/jvm/java-25-openjdk/bin/java"
-validate $? "Setting Java 25 as default Java version"
+VALIDATE $? "Setting Java 25 as default Java version"
 
 echo "export JAVA_HOME=$(dirname $(dirname $(readlink -f /usr/bin/java)))" > /etc/profile.d/java.sh
 source /etc/profile.d/java.sh
 echo $JAVA_HOME
-validate $? "Setting JAVA_HOME for maven"
+VALIDATE $? "Setting JAVA_HOME for maven"
 
 id roboshop &>>LOG_FILE
 if [ $? -ne 0 ]; then 
@@ -98,7 +98,7 @@ systemctl start shipping &>>LOG_FILE
 VALIDATE $? "Enable and start user"
 
 dnf install mysql -y &>> $logs_file
-validate $? "Installing MySQL client"
+VALIDATE $? "Installing MySQL client"
 
 count=$(mysql -h "mysql.sivadevops.fun" -u root -pRoboShop@1 -N -B -e "SELECT COUNT(*) FROM cities.cities;" 2>> $logs_file )
 if [ -z "$count" ] || [ "$count" -eq 0 ]; then
@@ -109,10 +109,10 @@ else
 fi
 
 mysql -h "mysql.sivadevops.fun" -uroot -pRoboShop@1 < /app/db/app-user.sql
-validate $? "Creating APP user"
+VALIDATE $? "Creating APP user"
 
 systemctl restart shipping
-validate $? "Restarting/Starting shipping
+VALIDATE $? "Restarting/Starting shipping
 
 END_TIME=$(date +%s)
 TOTAL_TIME=$(( $END_TIME - $START_TIME ))
