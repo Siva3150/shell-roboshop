@@ -12,7 +12,7 @@ SCRIPT_DIR=$PWD
 domain_name="sivadevops.fun"
 SHIPPING_HOST="shipping.sivadevops.fun"
 MYSQL_HOST="mysql.sivadevops.fun"
-LOG_FILE="$LOGS_FOLDER/$SCRIPT_NAME.log" #/var/log/shellscript/18-logs.log 
+logs_file="$LOGS_FOLDER/$SCRIPT_NAME.log" #/var/log/shellscript/18-logs.log 
 START_TIME=$(date +%s)
 
 mkdir -p $LOGS_FOLDER
